@@ -34,3 +34,28 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Deploy to cPanel
+
+This app uses cPanel's **Setup Node.js App** (Node.js 22) and Git Version
+Control deployment. Set the cPanel application's **Application root** to the
+Git checkout directory, its **Application startup file** to `server.js`, and
+its environment to production. The root `.cpanel.yml` installs locked
+dependencies, builds Next.js, then restarts the app after each deployment.
+
+Add these environment variables in the cPanel Node.js app settings:
+
+- `DB_MYSQL_HOST`
+- `DB_MYSQL_PORT`
+- `DB_MYSQL_DATABASE`
+- `DB_MYSQL_USER`
+- `DB_MYSQL_PASSWORD`
+
+Create the MySQL database and user in cPanel, grant the user access, then run
+`sql/schema.sql` once for a new database. For an existing database, apply only
+the migrations described in `sql/README.md`. Do not commit database credentials
+or `.env` files.
+
+Commit and push `.cpanel.yml` along with the application files. In cPanel Git
+Version Control, use **Deploy HEAD Commit** (or push to the cPanel-managed
+repository). Confirm the Node.js app is running after deployment.

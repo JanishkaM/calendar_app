@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import ThemeTrigger from "@/components/theme-trigger";
 import Footer from "@/components/footer";
 import { Toaster } from "@/components/ui/sonner";
 import PWAProvider from "@/components/pwa-provider";
+import BottomNavigation from "@/components/bottom-navigation";
 
 type RootLayoutProps = {
   children: ReactNode;
@@ -310,12 +310,16 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  viewportFit: "cover",
+};
+
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <>
       <html lang="en" suppressHydrationWarning>
         <head />
-        <body>
+        <body className="pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pt-[calc(3rem+env(safe-area-inset-top,0px))] font-sans">
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
@@ -323,10 +327,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
             disableTransitionOnChange
           >
             <PWAProvider>
-              <ThemeTrigger />
               {children}
               <Footer />
               <Toaster />
+              <BottomNavigation />
             </PWAProvider>
           </ThemeProvider>
         </body>

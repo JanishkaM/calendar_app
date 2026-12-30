@@ -1,7 +1,0 @@
----
-deployment:
-  tasks:
-    - export DEPLOYPATH=/home/relianceit/planner.relianceit.lk/
-    - /bin/cp -R deployment/. $DEPLOYPATH
-    - /bin/mkdir -p $DEPLOYPATH/tmp
-    - /usr/bin/touch $DEPLOYPATH/tmp/restart.txt

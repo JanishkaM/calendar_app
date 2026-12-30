@@ -1,12 +1,12 @@
 {
-  "name": "calendar_app",
-  "version": "0.1.0",
+  "name": "reliance_planner",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "https": "next dev --experimental-https --experimental-https-cert ./certificates/localhost.pem --experimental-https-key ./certificates/localhost-key.pem",
-    "start": "node server.js",
+    "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {

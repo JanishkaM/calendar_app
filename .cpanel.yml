@@ -1,7 +1,5 @@
 ---
 deployment:
   tasks:
-    - npm ci --include=dev
-    - npm run build
     - mkdir -p tmp
     - touch tmp/restart.txt

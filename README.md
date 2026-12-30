@@ -37,13 +37,26 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Deploy to cPanel
 
-This app uses cPanel's **Setup Node.js App** (Node.js 22) and Git Version
-Control deployment. Set the cPanel application's **Application root** to the
-Git checkout directory, its **Application startup file** to
-`.next/standalone/server.js`, and its environment to production. The root
-`.cpanel.yml` installs locked dependencies, builds Next.js, then touches the
-LiteSpeed restart marker after each deployment. Keep dev dependencies enabled
-during the install step; Next.js needs TypeScript and the CSS build tools.
+This app uses Next.js standalone output so cPanel does not need to build the
+app within its memory limit. Build the bundle on a **Linux machine with Node.js
+22** (ideally the same architecture as your cPanel host):
+
+```bash
+npm ci --include=dev
+npm run build
+tar -czf reliance-planner-standalone.tar.gz .next/standalone
+```
+
+The build script copies `public/` and `.next/static/` into the standalone
+directory and removes copied `.env*` files. Upload
+`reliance-planner-standalone.tar.gz` to the application root in cPanel File
+Manager and extract it there. It must create `.next/standalone/server.js`.
+
+In cPanel **Setup Node.js App**, set Node.js to **22**, the **Application root**
+to the Git checkout directory, the **Application startup file** to
+`.next/standalone/server.js`, and the environment to production. Do not run a
+build on cPanel; the standalone directory already contains the runtime
+dependencies.
 
 Add these environment variables in the cPanel Node.js app settings:
 
@@ -58,6 +71,8 @@ Create the MySQL database and user in cPanel, grant the user access, then run
 the migrations described in `sql/README.md`. Do not commit database credentials
 or `.env` files.
 
-Commit and push `.cpanel.yml` along with the application files. In cPanel Git
-Version Control, use **Deploy HEAD Commit** (or push to the cPanel-managed
-repository). Confirm the Node.js app is running after deployment.
+For each release, deploy the source commit through cPanel Git Version Control,
+build that same commit on Linux Node.js 22, upload and extract the new standalone
+archive at the application root, then restart the app. The root `.cpanel.yml`
+only touches `tmp/restart.txt`; LiteSpeed may defer the restart until the next
+request, so the Passenger verification warning is expected.

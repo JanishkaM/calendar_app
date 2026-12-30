@@ -48,12 +48,12 @@ function Calendar({
       classNames={{
         root: cn("w-fit", defaultClassNames.root),
         months: cn(
-          "flex gap-4 flex-col md:flex-row relative",
+          "relative flex flex-col gap-4 md:flex-row",
           defaultClassNames.months
         ),
-        month: cn("flex flex-col w-full gap-4", defaultClassNames.month),
+        month: cn("flex w-full flex-col gap-3", defaultClassNames.month),
         nav: cn(
-          "flex items-center gap-1 w-full absolute top-0 inset-x-0 justify-between",
+          "absolute inset-x-1 top-0 flex w-auto items-center justify-between gap-2",
           defaultClassNames.nav
         ),
         button_previous: cn(
@@ -67,11 +67,11 @@ function Calendar({
           defaultClassNames.button_next
         ),
         month_caption: cn(
-          "flex items-center justify-center h-(--cell-size) w-full px-(--cell-size)",
+          "flex h-(--cell-size) w-full items-center justify-center px-10",
           defaultClassNames.month_caption
         ),
         dropdowns: cn(
-          "w-full flex items-center text-sm font-medium justify-center h-(--cell-size) gap-1.5",
+          "flex h-(--cell-size) w-full items-center justify-center gap-2 text-sm font-medium",
           defaultClassNames.dropdowns
         ),
         dropdown_root: cn(
@@ -118,7 +118,7 @@ function Calendar({
         range_middle: cn("rounded-none", defaultClassNames.range_middle),
         range_end: cn("rounded-r-md bg-accent", defaultClassNames.range_end),
         today: cn(
-          "bg-amber-400 text-accent-foreground rounded-md data-[selected=true]:rounded-md",
+          "bg-accent text-accent-foreground rounded-md data-[selected=true]:rounded-md",
           defaultClassNames.today
         ),
         outside: cn(
@@ -223,7 +223,7 @@ function CalendarDayButton({
       className={cn(
         "data-[public-holiday=true]:bg-accent data-[bank-holiday=true]:bg-accent data-[mercantile-holiday=true]:bg-accent",
         "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-        "data-[selected-single=true]:border-primary border data-[selected-single=true]:text-primary data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 dark:hover:text-accent-foreground flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] data-[range-end=true]:rounded-md data-[range-end=true]:rounded-r-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md data-[range-start=true]:rounded-l-md [&>span]:text-xs [&>span]:opacity-70 font-black text-xl md:text-3xl",
+        "data-[selected-single=true]:border-primary data-[selected-single=true]:border-2 data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[selected-single=true]:data-[public-holiday=true]:bg-primary data-[selected-single=true]:data-[bank-holiday=true]:bg-primary data-[selected-single=true]:data-[mercantile-holiday=true]:bg-primary data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 dark:hover:text-accent-foreground relative flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none tabular-nums font-normal text-sm group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] data-[range-end=true]:rounded-md data-[range-end=true]:rounded-r-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md data-[range-start=true]:rounded-l-md [&>span]:text-xs [&>span]:opacity-70",
         defaultClassNames.day,
         className
       )}
@@ -232,13 +232,13 @@ function CalendarDayButton({
       {children}
       <div className="pointer-events-none absolute inset-x-1 bottom-1 md:bottom-2 flex items-center justify-center gap-1">
         {showPublic && (
-          <span className="h-1.5 w-1.5 md:h-2 md:w-2 [clip-path:polygon(50%_0%,0%_100%,100%_100%)] bg-orange-500" />
+          <span className="h-1.5 w-1.5 md:h-2 md:w-2 [clip-path:polygon(50%_0%,0%_100%,100%_100%)] bg-primary" />
         )}
         {showBank && (
-          <span className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-blue-500" />
+          <span className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-secondary-foreground" />
         )}
         {showMercantile && (
-          <span className="h-1.5 w-1.5 md:h-2 md:w-2 bg-green-500" />
+          <span className="h-1.5 w-1.5 md:h-2 md:w-2 bg-muted-foreground" />
         )}
       </div>
       {showReminder && (

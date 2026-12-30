@@ -24,22 +24,23 @@ export default function ThemeTrigger() {
           theme === "dark" ? "light" : theme === "light" ? "system" : "dark"
         )
       }
-      size="icon"
-      className="fixed z-50 top-18 right-2"
+      variant="outline"
+      className="w-full justify-start"
     >
       <Sun
-        style={theme === "light" ? {opacity: "1"} : { opacity: "0" }}
-        className="h-[1.2rem] w-[1.2rem] transition-all absolute"
+        aria-hidden="true"
+        style={theme === "light" ? undefined : { display: "none" }}
       />
       <Moon
-        style={theme === "dark" ? {opacity: "1"} : { opacity: "0" }}
-        className="h-[1.2rem] w-[1.2rem] transition-all absolute"
+        aria-hidden="true"
+        style={theme === "dark" ? undefined : { display: "none" }}
       />
       <Monitor
-        style={theme === "system" ? {opacity: "1"} : { opacity: "0" }}
-        className="h-[1.2rem] w-[1.2rem] transition-all absolute"
+        aria-hidden="true"
+        style={theme === "system" ? undefined : { display: "none" }}
       />
-      <span className="sr-only">Toggle theme</span>
+      <span>Theme: {theme}</span>
+      <span className="ml-auto text-muted-foreground">Change</span>
     </Button>
   );
 }

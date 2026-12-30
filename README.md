@@ -42,7 +42,8 @@ Control deployment. Set the cPanel application's **Application root** to the
 Git checkout directory, its **Application startup file** to
 `.next/standalone/server.js`, and its environment to production. The root
 `.cpanel.yml` installs locked dependencies, builds Next.js, then touches the
-LiteSpeed restart marker after each deployment.
+LiteSpeed restart marker after each deployment. Keep dev dependencies enabled
+during the install step; Next.js needs TypeScript and the CSS build tools.
 
 Add these environment variables in the cPanel Node.js app settings:
 

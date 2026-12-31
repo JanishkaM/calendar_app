@@ -2,7 +2,6 @@
 
 import { Calendar } from "@/components/ui/calendar";
 import { holidays } from "@/data/holidays";
-import { CALENDAR_YEAR } from "@/data/calendar";
 import { getTasks } from "@/lib/tasks";
 import { Task } from "@/types/task.type";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,7 +14,7 @@ export default function FullCalendarPage() {
   const router = useRouter();
   const [month, setMonth] = useState(() => {
     const now = new Date();
-    return new Date(CALENDAR_YEAR, now.getMonth(), 1);
+    return new Date(now.getFullYear(), now.getMonth(), 1);
   });
   const [tasks, setTasks] = useState<Task[]>([]);
 
@@ -26,14 +25,19 @@ export default function FullCalendarPage() {
   }, []);
 
   const holidayDates = useMemo(
-    () => holidays.filter((holiday) => holiday.month === month.getMonth() + 1),
+    () =>
+      holidays.filter(
+        (holiday) =>
+          holiday.year === month.getFullYear() &&
+          holiday.month === month.getMonth() + 1,
+      ),
     [month]
   );
   const pendingTasks = useMemo(
     () =>
       tasks.filter(
         (task) =>
-          task.year === CALENDAR_YEAR &&
+          task.year === month.getFullYear() &&
           task.month === month.getMonth() + 1 &&
           task.status !== "done" &&
           task.status !== "shift"
@@ -42,7 +46,7 @@ export default function FullCalendarPage() {
   );
 
   return (
-    <main className="mx-auto min-h-[80vh] w-full max-w-4xl px-4 pb-12">
+    <main className="mx-auto min-h-[80vh] w-full max-w-4xl px-4 pb-24">
       <header className="mb-6 flex w-full flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold sm:text-4xl">Calendar</h1>
@@ -63,8 +67,6 @@ export default function FullCalendarPage() {
           mode="single"
           month={month}
           onMonthChange={setMonth}
-          startMonth={new Date(CALENDAR_YEAR, 0)}
-          endMonth={new Date(CALENDAR_YEAR, 11)}
           showOutsideDays={false}
           className="w-full rounded-xl border bg-card p-2 [--cell-size:clamp(2.25rem,9vw,6.5rem)] sm:p-4"
           onSelect={(date) => {
@@ -81,6 +83,7 @@ export default function FullCalendarPage() {
               holidays.some(
                 (holiday) =>
                   holiday.publicHoliday &&
+                  holiday.year === date.getFullYear() &&
                   holiday.date === date.getDate() &&
                   holiday.month === date.getMonth() + 1
               ),
@@ -88,6 +91,7 @@ export default function FullCalendarPage() {
               holidays.some(
                 (holiday) =>
                   holiday.bankHoliday &&
+                  holiday.year === date.getFullYear() &&
                   holiday.date === date.getDate() &&
                   holiday.month === date.getMonth() + 1
               ),
@@ -95,13 +99,14 @@ export default function FullCalendarPage() {
               holidays.some(
                 (holiday) =>
                   holiday.mercantileHoliday &&
+                  holiday.year === date.getFullYear() &&
                   holiday.date === date.getDate() &&
                   holiday.month === date.getMonth() + 1
               ),
             reminderDate: (date) =>
               tasks.some(
                 (task) =>
-                  task.year === CALENDAR_YEAR &&
+                  task.year === date.getFullYear() &&
                   task.month === date.getMonth() + 1 &&
                   task.day === date.getDate() &&
                   task.status !== "done" &&
@@ -138,9 +143,9 @@ export default function FullCalendarPage() {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-primary/25 bg-primary/5 py-0">
+        <Card className="border-primary/50 bg-primary/10 py-0">
           <CardContent className="flex items-center gap-3 p-4 sm:p-5">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground">
               <BellDot className="size-5" />
             </span>
             <div>

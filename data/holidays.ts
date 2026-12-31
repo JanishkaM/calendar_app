@@ -1,4 +1,5 @@
 export interface Holiday {
+  year: number;
   month: number; // 1 = January, 12 = December
   date: number;
   day: string;
@@ -11,6 +12,7 @@ export interface Holiday {
 
 export const holidays: Holiday[] = [
   {
+    year: 2027,
     month: 1,
     date: 15,
     day: "Friday",
@@ -21,6 +23,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: true,
   },
   {
+    year: 2027,
     month: 1,
     date: 22,
     day: "Friday",
@@ -31,6 +34,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 2,
     date: 4,
     day: "Thursday",
@@ -41,6 +45,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: true,
   },
   {
+    year: 2027,
     month: 2,
     date: 20,
     day: "Saturday",
@@ -51,6 +56,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 3,
     date: 6,
     day: "Saturday",
@@ -61,6 +67,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 3,
     date: 10,
     day: "Wednesday",
@@ -71,6 +78,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 3,
     date: 22,
     day: "Monday",
@@ -81,6 +89,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 3,
     date: 26,
     day: "Friday",
@@ -91,6 +100,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 4,
     date: 13,
     day: "Tuesday",
@@ -101,6 +111,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: true,
   },
   {
+    year: 2027,
     month: 4,
     date: 14,
     day: "Wednesday",
@@ -111,6 +122,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: true,
   },
   {
+    year: 2027,
     month: 4,
     date: 20,
     day: "Tuesday",
@@ -121,6 +133,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 5,
     date: 1,
     day: "Saturday",
@@ -131,6 +144,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: true,
   },
   {
+    year: 2027,
     month: 5,
     date: 17,
     day: "Monday",
@@ -141,6 +155,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 5,
     date: 19,
     day: "Wednesday",
@@ -151,6 +166,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 5,
     date: 20,
     day: "Thursday",
@@ -161,6 +177,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: true,
   },
   {
+    year: 2027,
     month: 6,
     date: 18,
     day: "Friday",
@@ -171,6 +188,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 7,
     date: 18,
     day: "Sunday",
@@ -181,6 +199,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 8,
     date: 15,
     day: "Sunday",
@@ -191,6 +210,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: true,
   },
   {
+    year: 2027,
     month: 8,
     date: 16,
     day: "Monday",
@@ -201,6 +221,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 9,
     date: 15,
     day: "Wednesday",
@@ -211,6 +232,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 10,
     date: 15,
     day: "Friday",
@@ -221,6 +243,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 10,
     date: 28,
     day: "Thursday",
@@ -231,6 +254,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 11,
     date: 13,
     day: "Saturday",
@@ -241,6 +265,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 12,
     date: 13,
     day: "Monday",
@@ -251,6 +276,7 @@ export const holidays: Holiday[] = [
     mercantileHoliday: false,
   },
   {
+    year: 2027,
     month: 12,
     date: 25,
     day: "Saturday",

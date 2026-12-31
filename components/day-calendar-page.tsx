@@ -3,7 +3,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { holidays } from "@/data/holidays";
-import { CALENDAR_YEAR } from "@/data/calendar";
 import { getTasks } from "@/lib/tasks";
 import { Task } from "@/types/task.type";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
@@ -18,7 +17,6 @@ const initialDate = (dateParam?: string) => {
     const [year, month, day] = dateParam.split("-").map(Number);
     const parsed = new Date(year, month - 1, day);
     if (
-      year === CALENDAR_YEAR &&
       parsed.getFullYear() === year &&
       parsed.getMonth() === month - 1 &&
       parsed.getDate() === day
@@ -26,8 +24,7 @@ const initialDate = (dateParam?: string) => {
       return parsed;
     }
   }
-  const now = new Date();
-  return new Date(CALENDAR_YEAR, now.getMonth(), now.getDate());
+  return new Date();
 };
 
 type DayCalendarPageProps = {
@@ -45,7 +42,9 @@ export default function DayCalendarPage({
     () =>
       holidays.filter(
         (holiday) =>
-          holiday.month === date.getMonth() + 1 && holiday.date === date.getDate()
+          holiday.year === date.getFullYear() &&
+          holiday.month === date.getMonth() + 1 &&
+          holiday.date === date.getDate()
       ),
     [date]
   );
@@ -61,8 +60,6 @@ export default function DayCalendarPage({
         Number(a.status === "done") - Number(b.status === "done") ||
         b.startTime.localeCompare(a.startTime)
     );
-  const atStart = date.getMonth() === 0 && date.getDate() === 1;
-  const atEnd = date.getMonth() === 11 && date.getDate() === 31;
   const dateString = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
   useEffect(() => {
@@ -98,7 +95,6 @@ export default function DayCalendarPage({
             aria-label="Previous day"
             variant="ghost"
             size="icon-lg"
-            disabled={atStart}
             onClick={() => moveDate(-1)}
           >
             <ChevronLeft />
@@ -115,7 +111,6 @@ export default function DayCalendarPage({
             aria-label="Next day"
             variant="ghost"
             size="icon-lg"
-            disabled={atEnd}
             onClick={() => moveDate(1)}
           >
             <ChevronRight />

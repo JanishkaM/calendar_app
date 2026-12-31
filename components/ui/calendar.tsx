@@ -10,17 +10,11 @@ import {
 import {
   DayPicker,
   getDefaultClassNames,
-  WeeksProps,
   type DayButton,
 } from "react-day-picker";
 
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
-
-function FiveWeeksOnly({ children, ...props }: WeeksProps) {
-  const rows = React.Children.toArray(children).slice(0, 5);
-  return <tbody {...props}>{rows}</tbody>;
-}
 
 function Calendar({
   className,
@@ -53,9 +47,9 @@ function Calendar({
         ...formatters,
       }}
       classNames={{
-        root: cn("w-fit", defaultClassNames.root),
+        root: cn("w-full min-w-0", defaultClassNames.root),
         months: cn(
-          "relative flex flex-col gap-4 md:flex-row",
+          "relative flex min-w-0 flex-col gap-4 md:flex-row",
           defaultClassNames.months,
         ),
         month: cn("flex w-full flex-col gap-3", defaultClassNames.month),
@@ -90,7 +84,7 @@ function Calendar({
           defaultClassNames.dropdown,
         ),
         caption_label: cn(
-          "select-none font-medium",
+          "select-none font-semibold",
           captionLayout === "label"
             ? "text-sm"
             : "rounded-md pl-2 pr-1 flex items-center gap-1 text-sm h-8 [&>svg]:text-muted-foreground [&>svg]:size-3.5",
@@ -99,7 +93,7 @@ function Calendar({
         table: "w-full border-collapse",
         weekdays: cn("flex", defaultClassNames.weekdays),
         weekday: cn(
-          "text-muted-foreground rounded-md flex-1 font-normal text-[0.8rem] select-none",
+          "text-muted-foreground rounded-md flex-1 font-semibold text-[0.8rem] select-none first:bg-primary/10 last:bg-secondary/60",
           defaultClassNames.weekday,
         ),
         week: cn("flex w-full mt-2", defaultClassNames.week),
@@ -112,7 +106,7 @@ function Calendar({
           defaultClassNames.week_number,
         ),
         day: cn(
-          "relative w-full h-full p-0 text-center [&:last-child[data-selected=true]_button]:rounded-r-md group/day aspect-square select-none",
+          "relative w-full h-full p-0 text-center first:bg-primary/10 last:bg-secondary/60 [&:last-child[data-selected=true]_button]:rounded-r-md group/day aspect-square select-none",
           props.showWeekNumber
             ? "[&:nth-child(2)[data-selected=true]_button]:rounded-l-md"
             : "[&:first-child[data-selected=true]_button]:rounded-l-md",
@@ -140,7 +134,6 @@ function Calendar({
         ...classNames,
       }}
       components={{
-        Weeks: FiveWeeksOnly,
         Root: ({ className, rootRef, ...props }) => {
           return (
             <div
@@ -231,8 +224,8 @@ function CalendarDayButton({
       className={cn(
         "data-[public-holiday=true]:bg-accent data-[bank-holiday=true]:bg-accent data-[mercantile-holiday=true]:bg-accent",
         "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-        "data-[selected-single=true]:border-primary data-[selected-single=true]:border-2 data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[selected-single=true]:data-[public-holiday=true]:bg-primary data-[selected-single=true]:data-[bank-holiday=true]:bg-primary data-[selected-single=true]:data-[mercantile-holiday=true]:bg-primary data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 dark:hover:text-accent-foreground relative flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none tabular-nums font-normal text-sm group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] data-[range-end=true]:rounded-md data-[range-end=true]:rounded-r-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md data-[range-start=true]:rounded-l-md [&>span]:text-xs [&>span]:opacity-70",
-        defaultClassNames.day,
+          "data-[selected-single=true]:border-primary data-[selected-single=true]:border-2 data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[selected-single=true]:data-[public-holiday=true]:bg-primary data-[selected-single=true]:data-[bank-holiday=true]:bg-primary data-[selected-single=true]:data-[mercantile-holiday=true]:bg-primary data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 dark:hover:text-accent-foreground relative flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none tabular-nums text-sm font-semibold group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] data-[range-end=true]:rounded-md data-[range-end=true]:rounded-r-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md data-[range-start=true]:rounded-l-md [&>span]:text-xs [&>span]:opacity-70",
+         defaultClassNames.day,
         className,
       )}
       {...rest}
@@ -250,7 +243,12 @@ function CalendarDayButton({
         )}
       </div>
       {showReminder && (
-        <BellDot className="absolute z-10 -top-1 -right-1 size-3.5 sm:size-4 md:size-6 bg-primary text-foreground rounded-full p-0.5" />
+        <span
+          aria-hidden="true"
+          className="absolute right-0.5 top-0.5 z-10 grid size-4 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm ring-2 ring-card"
+        >
+          <BellDot className="size-2.5" />
+        </span>
       )}
     </Button>
   );

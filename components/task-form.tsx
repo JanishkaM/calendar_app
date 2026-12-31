@@ -43,7 +43,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Task } from "@/types/task.type";
-import { CALENDAR_YEAR } from "@/data/calendar";
 import { getTasks, saveTasks } from "@/lib/tasks";
 import { Checkbox } from "./ui/checkbox";
 
@@ -88,7 +87,7 @@ const TaskSchema = z.object({
   status: z.enum(["pending", "in_progress", "shift", "done"]),
   month: z.number().min(1).max(12),
   day: z.number().min(1).max(31),
-  year: z.number().min(1900),
+  year: z.number().int().min(1000).max(9999),
 });
 
 type TaskFormProps = {
@@ -104,22 +103,12 @@ export default function TaskForm({ initialDateParam, taskId }: TaskFormProps) {
   const [account, setAccount] = useState<Account | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
   const [assignedUserIds, setAssignedUserIds] = useState<string[]>([]);
-  const currentYear = CALENDAR_YEAR;
-
-  const today = [
-    new Date().getDate(),
-    new Date().getMonth() + 1,
-    currentYear,
-    new Date().getDay(),
-  ];
-
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState<Date | undefined>(() => {
     if (initialDateParam && /^\d{4}-\d{2}-\d{2}$/.test(initialDateParam)) {
       const [year, month, day] = initialDateParam.split("-").map(Number);
       const selected = new Date(year, month - 1, day);
       if (
-        year === currentYear &&
         selected.getFullYear() === year &&
         selected.getMonth() === month - 1 &&
         selected.getDate() === day
@@ -127,19 +116,22 @@ export default function TaskForm({ initialDateParam, taskId }: TaskFormProps) {
         return selected;
       }
     }
-    return new Date(currentYear, new Date().getMonth(), new Date().getDate());
+    return new Date();
   });
 
-  const [taskData, setReminderData] = useState<Task>({
-    title: "",
-    description: "",
-    priority: "low",
-    month: date ? date.getMonth() + 1 : today[1],
-    day: date ? date.getDate() : today[0],
-    year: date ? date.getFullYear() : today[2],
-    created_at: "",
-    startTime: "",
-    status: "pending",
+  const [taskData, setReminderData] = useState<Task>(() => {
+    const initialDate = date ?? new Date();
+    return {
+      title: "",
+      description: "",
+      priority: "low",
+      month: initialDate.getMonth() + 1,
+      day: initialDate.getDate(),
+      year: initialDate.getFullYear(),
+      created_at: "",
+      startTime: "",
+      status: "pending",
+    };
   });
 
   useEffect(() => {
@@ -332,8 +324,6 @@ export default function TaskForm({ initialDateParam, taskId }: TaskFormProps) {
                   <Calendar
                     mode="single"
                     selected={date}
-                    startMonth={new Date(currentYear, 0)}
-                    endMonth={new Date(currentYear, 11)}
                     className="p-3 [--cell-size:2.5rem]"
                     onSelect={(selectedDate) => {
                       if (!selectedDate) return;
